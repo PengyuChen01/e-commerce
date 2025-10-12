@@ -1,0 +1,5 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://admin:password123@localhost:27017/ecommerce?authSource=admin
+      database: ecommerce
