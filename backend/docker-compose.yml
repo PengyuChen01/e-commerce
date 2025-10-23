@@ -1,16 +1,17 @@
 version: '3.8'
 
 services:
-  mongodb:
-    image: mongo:7
-    container_name: ecommerce-mongodb
+  postgres:
+    image: postgres:16-alpine
+    container_name: ecommerce-postgres
     ports:
-      - "27017:27017"
+      - "5432:5432"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: password123
+      POSTGRES_DB: ecommerce
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
     volumes:
-      - mongodb_data:/data/db
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - ecommerce-network
 
@@ -49,7 +50,7 @@ services:
   #     - ecommerce-network
 
 volumes:
-  mongodb_data:
+  postgres_data:
   redis_data:
 
 networks:
